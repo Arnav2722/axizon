@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #000000;
+    --fg: #ffffff;
+    --fg-soft: #d4d4d4;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .animate-shine,
+    .animate-marquee-slow,
+    .animate-pulse-glow {
+      animation: none !important;
+    }
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: 'Sora', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #ffffff;
+    color: #000000;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Syne', 'Sora', sans-serif;
+  }
+
+  .text-soft {
+    color: var(--fg-soft);
+  }
+
+  /* Animated shimmering sweep across text — used on hero / big headings */
+  .shimmer-text {
+    background: linear-gradient(
+      110deg,
+      #ffffff 35%,
+      rgba(255, 255, 255, 0.45) 47%,
+      rgba(255, 255, 255, 0.9) 53%,
+      #ffffff 65%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 5s linear infinite;
+  }
+
+  /* Static metallic sheen for smaller headings */
+  .sheen-text {
+    background: linear-gradient(180deg, #ffffff 20%, rgba(255, 255, 255, 0.55) 60%, #d4d4d4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .outline-text {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+    color: transparent;
+  }
+
+  .glow-ring {
+    box-shadow:
+      0 0 24px rgba(255, 255, 255, 0.12),
+      inset 0 0 12px rgba(255, 255, 255, 0.04);
+  }
+}
+
+/* Custom scrollbar to match the monochrome theme */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
